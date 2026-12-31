@@ -16,7 +16,14 @@ public class Affirmation implements java.io.Serializable {
     private static final Logger LOG = Logger.getLogger(Affirmation.class.getName());
     private static final int RECEIPT_REASON = 1;
     private static final int DEPOSIT_REASON = 2;
+    private static final int SIGNATURE_REASON = 3;
+    private static final String RECEIPT_REASON_TEXT = "Receipt";
+    private static final String DEPOSIT_REASON_TEXT = "Deposit";
+    private static final String SIGNATURE_REASON_TEXT = "Signature";
+    private static final String YES_RESPONSE = "YES";
     private static final String NO_RESPONSE = "NO";
+    private static final int MAX_DEPOSITOR_LENGTH = 12;
+    private static final int MAX_STATEMENT_TEXT_LENGTH = 15;
 
     private long taxIdentificationNumber;
     private long cellPhoneNumber;
@@ -123,7 +130,7 @@ public class Affirmation implements java.io.Serializable {
             statementTextValue = input.nextLine();
         }
 
-        LOG.info("Is your document an authorization? Enter \"YES\" or \"NO\": ");
+        LOG.info("Is your document an authorization? Enter \"" + YES_RESPONSE + "\" or \"" + NO_RESPONSE + "\": ");
         String authorizationDoc = input.next();
 
         if (NO_RESPONSE.equalsIgnoreCase(authorizationDoc)) {
@@ -136,21 +143,21 @@ public class Affirmation implements java.io.Serializable {
                 identityCardValue, depositorValue, statementTextValue, id);
         authorization.createAndSetAuthorizedPerson(input);
         LOG.info("Please enter the reason of authorization: \n"
-                + "1 for receipt, \n"
-                + "2 for deposit or \n"
-                + "3 for signature");
+                + RECEIPT_REASON + " for receipt, \n"
+                + DEPOSIT_REASON + " for deposit or \n"
+                + SIGNATURE_REASON + " for signature");
         int reasonCode = input.nextInt();
         input.nextLine();
         String reason;
         switch (reasonCode) {
             case RECEIPT_REASON:
-                reason = "Receipt";
+                reason = RECEIPT_REASON_TEXT;
                 break;
             case DEPOSIT_REASON:
-                reason = "Deposit";
+                reason = DEPOSIT_REASON_TEXT;
                 break;
             default:
-                reason = "Signature";
+                reason = SIGNATURE_REASON_TEXT;
                 break;
         }
         authorization.setAuthorizationReason(reason);
@@ -159,11 +166,11 @@ public class Affirmation implements java.io.Serializable {
     }
 
     private static boolean isDepositorValid(String depositor) {
-        return depositor != null && depositor.length() <= 12;
+        return depositor != null && depositor.length() <= MAX_DEPOSITOR_LENGTH;
     }
 
     private static boolean isStatementTextValid(String statementText) {
-        return statementText != null && statementText.length() <= 15;
+        return statementText != null && statementText.length() <= MAX_STATEMENT_TEXT_LENGTH;
     }
     
     public static List<Affirmation> searching(List<Affirmation> documents, Scanner input){
