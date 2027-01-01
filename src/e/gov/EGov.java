@@ -13,6 +13,9 @@ public final class EGov {
 
     private static final Logger LOG = Logger.getLogger(EGov.class.getName());
     private static final String TEST_MODE = "--test";
+    private static final int CREATE_OPTION = 1;
+    private static final int CHECK_OPTION = 2;
+    private static final int QUIT_OPTION = 3;
 
     private EGov() {}
 
@@ -32,9 +35,9 @@ public final class EGov {
         try (Scanner input = new Scanner(System.in)) {
             while(!exit) {
                 LOG.info("Choose operation:\n"
-                        + "1 for document creation,\n"
-                        + "2 for document checking and \n"
-                        + "3 to quit the program");
+                        + CREATE_OPTION + " for document creation,\n"
+                        + CHECK_OPTION + " for document checking and \n"
+                        + QUIT_OPTION + " to quit the program");
                 
                 if (!input.hasNextInt()) {
                     input.next(); // consume invalid input
@@ -44,17 +47,17 @@ public final class EGov {
                 
                 int option = input.nextInt();
                 switch (option) {
-                    case 1:
+                    case CREATE_OPTION:
                         Affirmation affirmation = Affirmation.createOne(id, input);
                         id++;
                         documents.add(affirmation);
                         affirmation.logSummary(LOG);
                         break;
-                    case 2:
+                    case CHECK_OPTION:
                         List<Affirmation> results = Affirmation.searching(documents, input);
                         Affirmation.docResults(results);
                         break;
-                    case 3:
+                    case QUIT_OPTION:
                         LOG.info("Bye!");
                         exit = true;
                         break;
